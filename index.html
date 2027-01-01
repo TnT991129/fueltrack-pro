@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Vista previa no disponible</title>
+  <style>body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0c0d0f; color: #f4f4f5; font: 16px/24px system-ui, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }</style>
+</head>
+<body>
+  <p>Esta vista previa ya no está disponible.</p>
+  <script>
+    // Borra la copia sin conexión que haya quedado en el teléfono (no toca otros sitios).
+    if ('caches' in window) caches.keys().then((keys) => keys.filter((k) => k.startsWith('fueltrack-')).forEach((k) => caches.delete(k)));
+    // Solo si ya había una instalada; registrarla siempre recargaría la página sin fin.
+    if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then((r) => r && r.update()).catch(() => {});
+  </script>
+</body>
+</html>
